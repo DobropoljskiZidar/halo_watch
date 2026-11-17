@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halo watcher</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Ka3BTmDrTp7VlisADNMEzr6G7COc6FSUGvznSMKRB9KMOds8l4pZIi0Br_iJ7s34MXQnz88wawipkDzDtjKAsQs6LYFvl6oDAC4bOI4HZHx5DF40igGgjR2sZnYW7DCCixUcgMb7YNo7_C1XPAejTzpZYtMGSbjtkQavTMMhEKDOzMq9t66KsOujzz__jbmibOJQBDTJGUjyY02N4YNRqF8B8ZaVmQilazg6OypE1p8Hjc-nBvej3_iLDUT-qM25QchTZY5zyUd73ySWuosz0GE-K4cPN8ktyy6oo7JdMYHBtvpFzH_jgY48sFIDuFcDnzS1wUz1mTrbgNEhFyXt3a3AFXyKjn9B8EdyegzqnEorZtAXqL0nbuE_NKjrIBtcnECr9doYsI09TA4ORIMZYC3X6zEe5drhWPXgs8wd7IqJpB-fS7gRvF0eRSpDhadZRt6usGveqIKO54EKwiQiucksQPEsTvIGE0cjH4cwSO0A5-5fmgauaHuLc-cZOnyARy1T85VVlkxkYepJahH5FOYXFgpWMYySZDKTCdKXRA10Qp-oZQIVuMHdt77O4UQk2aDD6VLxbwIBx0Jw7FO2FhKnFBJiQVwrO4J5YoLXDfIiT7JBmicZGzqGSxAHiUHp_exxmFo9Pfq9D0hjrONvD7ACVM-v4TTBShk6gIY9_VcFM9lPiKrqcLXtUlSzraDeyZ-cJSEwaI-6i2q-9Qfgr8VUzCp3awHDqPTnUamVBETXu9yQ7JpIh7edE9lMlRZTcZFkgQJLIl7F142eBWwN_McJ_sOu3JfIz4r0AxWXmxtgAvmW951hLB-VL77yjeKygB_wmCYgaeJqC7wmUBhbD_IM2l89dGsgk1irbStkFB4YpMt2ZuZX1X-8htaStN0NO7nJFgjc1VYE5y3AfJSxbI9jyVSyc0GkoqiOd4096TcALkSdYM2ZOwfQbqnQ5S0KJBNwnvpQ5GjB52_-mExC8mfdtEHngVw6dq5XHCjEVIyLgj1vZvhkUlw6ROWnTtDzuiCGvjff-tsdknjYs-pKnNR9to2XqlrjVWJ81jeMMGYVHnNrXuExOmSxg7qm2xLRL2-syWGdzXT-8Ljc3W7YGQ3HQOi8cBwVTUQuhidv-zIAevtKuFsNYZue-9FiLin_NVy3Bohswqi-5ZGlkRc5plM8KUK_meZNpW5DgmepFuWBpxy1T90Qlh9YrCl9eXeNPSf4ZQlpDXuBhizUlb1beMrsh2fIrEDsZtlLxRny69raaYY10OfbyCk5w49IcxmbhjDljtEjZLsgrBX1aIXE7x80mxNLwYMIK2JmottuK06CP271GeP7AezDtkqaN4FygkqF1lRluWRfDjwtcvbyVQ65p8CaOF-S2OmpHsrAyDO_QJ4Y1Cc1mNDUdwMAlVoM0nKlfo4ntbDhWbydo8-DnXwl_VWLe9oQwH5ZgPkDN1UnYvV3d314IBwnHJeK-_Pum-s0xqss57DqX61tOIhScUPxLmdPbKiA8L_roNryv7Dneba1alsG96lcpuoG5GTFVpYiZomrjgbwUcOHN7iv06q71JlEw_T0qHzSu-vgpIM4QOJy6CUwrQlXCf3sTJ8clumuygvAAjYWw6A5FnppCGTaOxZFczArOdYe1kODE0R6mvvjzu8b7QSM4yGc63mO" nonce="70ed8d12fdb6ff6f1fb95e32a5fba185" charset="UTF-8"></script><style>
+:root {
+  --bg: #f3f6f7; --surface: #ffffff; --ink: #17232d; --muted: #5b6b77;
+  --line: #d4dde2; --accent: #1d6a86; --accent-ink: #ffffff;
+  --good: #2f7a4f; --bad: #b4432f; --soft: #e8eff2;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f161c; --surface: #172129; --ink: #e4ebef; --muted: #93a4b0;
+    --line: #2a3843; --accent: #6db8d4; --accent-ink: #0f161c;
+    --good: #6cc28f; --bad: #ef8a76; --soft: #1d2a33;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.5 "Public Sans", "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main { max-width: 780px; margin: 0 auto; padding: 40px 20px 120px; }
+a { color: var(--accent); }
+h1 { font-size: 15px; font-weight: 600; color: var(--muted); margin: 0 0 10px; letter-spacing: .01em; }
+h2 { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
+section { margin-top: 44px; }
+.hint { color: var(--muted); font-size: 14px; margin: 0 0 16px; max-width: 62ch; }
+
+/* status */
+.status { font-size: clamp(24px, 4vw, 32px); line-height: 1.25; font-weight: 600; margin: 0; max-width: 28ch; }
+.status .dot { display: inline-block; width: .42em; height: .42em; border-radius: 50%;
+  background: var(--good); vertical-align: .2em; margin-right: .35em; }
+.status.error .dot { background: var(--bad); }
+.status.busy .dot { animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .status.busy .dot { animation: none; } }
+.substatus { color: var(--muted); margin: 10px 0 0; }
+.substatus.error { color: var(--bad); }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+/* controls */
+button, .btn {
+  font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  border-radius: 8px; padding: 9px 16px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); text-decoration: none;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button.quiet { border-color: transparent; background: transparent; color: var(--muted); padding: 6px 8px; }
+button.quiet:hover { color: var(--bad); }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+input[type=text], input[type=number], textarea {
+  width: 100%; font: inherit; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px;
+}
+textarea { font-size: 13px; resize: vertical; min-height: 64px; word-break: break-all; }
+input.invalid, textarea.invalid { border-color: var(--bad); }
+
+/* search editor */
+.search { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 20px; margin-bottom: 14px; }
+.search.off { opacity: .62; }
+.search-head { display: flex; gap: 12px; align-items: center; }
+.search-head input { font-weight: 600; font-size: 17px; }
+.toggle { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500;
+  white-space: nowrap; margin: 0; cursor: pointer; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+.where { color: var(--muted); font-size: 14px; margin: 10px 0 16px; }
+.ranges { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.range { display: flex; align-items: center; gap: 8px; }
+.range span { color: var(--muted); }
+.others { font-size: 14px; color: var(--muted); margin: 16px 0; }
+.others b { color: var(--ink); font-weight: 600; }
+.link-field { margin-top: 4px; }
+.search-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+
+.rules { display: grid; gap: 18px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; padding: 20px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.unit { display: flex; align-items: center; gap: 8px; }
+.unit span { color: var(--muted); white-space: nowrap; }
+
+/* recent */
+.recent { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.recent li { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid;
+  grid-template-columns: 1fr auto; gap: 4px 16px; }
+.recent .title { font-weight: 600; }
+.recent .meta { color: var(--muted); font-size: 14px; grid-column: 1; }
+.tag { font-size: 13px; font-weight: 600; align-self: start; padding: 2px 8px; border-radius: 6px; }
+.tag.sent { color: var(--good); background: var(--soft); }
+.tag.filtered { color: var(--muted); background: var(--soft); }
+.empty { color: var(--muted); padding: 16px 0; margin: 0; }
+
+/* save bar */
+.savebar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface);
+  border-top: 1px solid var(--line); padding: 14px 20px; transform: translateY(110%);
+  transition: transform .2s ease; }
+.savebar.show { transform: none; }
+.savebar .inner { max-width: 780px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+.savebar .msg { flex: 1; font-size: 15px; }
+.savebar .msg.error { color: var(--bad); }
+@media (prefers-reduced-motion: reduce) { .savebar { transition: none; } }
+
+.toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: var(--ink);
+  color: var(--bg); padding: 10px 16px; border-radius: 8px; font-size: 15px; font-weight: 500;
+  opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 90vw; }
+.toast.show { opacity: 1; }
+
+@media (max-width: 600px) {
+  .ranges, .row2 { grid-template-columns: 1fr; }
+  .search-head { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Halo watcher</h1>
+  <p class="status busy" id="status"><span class="dot"></span><span id="statusText">Starting up…</span></p>
+  <p class="substatus" id="substatus"></p>
+  <div class="actions">
+    <button id="checkNow">Check now</button>
+    <button id="testTg">Send test message</button>
+  </div>
+
+  <section>
+    <h2>Searches</h2>
+    <p class="hint">Change price and size here. For rooms, floor, location and other filters, open the
+      search on Halo Oglasi, adjust it there, and paste the new link. When a search changes, the listings
+      already in it are recorded quietly, so you only hear about new ones.</p>
+    <div id="searches"></div>
+    <button id="addSearch">Add a search</button>
+  </section>
+
+  <section>
+    <h2>Alert rules</h2>
+    <p class="hint">These apply to every search. Words are matched against the title and the
+      short description shown in the results, not the full ad.</p>
+    <div class="rules">
+      <div>
+        <label for="mustAny">Only alert if it mentions one of these</label>
+        <input type="text" id="mustAny" placeholder="e.g. terasa, lift, garaža (leave empty for no limit)">
+      </div>
+      <div>
+        <label for="mustNot">Never alert if it mentions</label>
+        <input type="text" id="mustNot" placeholder="e.g. suteren, potkrovlje">
+      </div>
+      <div>
+        <label for="maxPpm">Highest price per m²</label>
+        <div class="unit"><input type="number" id="maxPpm" min="0" step="50" placeholder="No limit"><span>€ / m²</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Schedule</h2>
+    <p class="hint">Promoted ads fill the first pages, so read enough pages to reach the regular ones.
+      Each extra page adds a few seconds per check. Raising this records the older ads on the new pages
+      quietly, so you won’t get a flood of alerts.</p>
+    <div class="rules">
+      <div class="row2">
+        <div>
+          <label for="interval">Check every</label>
+          <div class="unit"><input type="number" id="interval" min="5" max="1440"><span>minutes</span></div>
+        </div>
+        <div>
+          <label for="pages">Result pages per search</label>
+          <div class="unit"><input type="number" id="pages" min="1" max="10"><span>pages of ~20 ads</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Recent new listings</h2>
+    <p class="hint">New listings found since the watcher started, including ones your alert rules held back.</p>
+    <ul class="recent" id="recent"></ul>
+  </section>
+</main>
+
+<div class="savebar" id="savebar">
+  <div class="inner">
+    <span class="msg" id="saveMsg">You have unsaved changes.</span>
+    <button id="discard">Discard</button>
+    <button class="primary" id="save">Save changes</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (n) => n == null ? "" : Math.round(n).toLocaleString("sr-RS");
+
+let config = null;
+let dirty = false;
+
+/* ---------- Halo Oglasi link helpers ---------- */
+const OWN_PARAMS = new Set(["cena_d_from","cena_d_to","cena_d_unit","kvadratura_d_from","kvadratura_d_to","kvadratura_d_unit","page"]);
+const FRIENDLY = { broj_soba: "rooms", sprat: "floor", grejanje: "heating", tip_objekta: "building type",
+  stanje_objekta: "condition", dodatno: "extras", ostalo: "other features", oglasivac: "advertiser",
+  lokacija: "location", sobnost: "rooms" };
+
+function parseLink(url) {
+  try {
+    const u = new URL(url);
+    if (!/(^|\.)halooglasi\.com$/.test(u.hostname)) return null;
+    const parts = u.pathname.split("/").filter(Boolean);
+    const p = u.searchParams;
+    const others = new Set();
+    for (const k of p.keys()) {
+      if (OWN_PARAMS.has(k)) continue;
+      const base = k.split(/_(?:order_|d_|i_|from$|to$|unit$)/)[0];
+      others.add(FRIENDLY[base] || base.replace(/_/g, " "));
+    }
+    return {
+      category: (parts[1] || "").replace(/-/g, " "),
+      location: parts.slice(2).map(x => decodeURIComponent(x).replace(/-/g, " ").replace(/^./, c => c.toUpperCase())).join(" / ") || "all of Serbia",
+      price_from: p.get("cena_d_from") || "", price_to: p.get("cena_d_to") || "",
+      area_from: p.get("kvadratura_d_from") || "", area_to: p.get("kvadratura_d_to") || "",
+      others: [...others],
+    };
+  } catch { return null; }
+}
+
+function setParam(url, key, value, unitKey, unitValue) {
+  try {
+    const u = new URL(url);
+    if (value === "" || value == null) u.searchParams.delete(key);
+    else {
+      u.searchParams.set(key, value);
+      if (unitKey && !u.searchParams.has(unitKey)) u.searchParams.set(unitKey, unitValue);
+    }
+    return u.toString();
+  } catch { return url; }
+}
+
+/* ---------- rendering ---------- */
+function renderSearches() {
+  const box = $("searches");
+  box.innerHTML = "";
+  if (!config.searches.length) {
+    box.innerHTML = `<p class="empty">No searches yet. Add one and paste a Halo Oglasi search link.</p>`;
+  }
+  config.searches.forEach((s, i) => {
+    const info = parseLink(s.url);
+    const el = document.createElement("div");
+    el.className = "search" + (s.enabled ? "" : " off");
+    el.innerHTML = `
+      <div class="search-head">
+        <input type="text" data-k="name" aria-label="Search name" value="${esc(s.name)}" placeholder="Name, e.g. Vračar 2.5 rooms">
+        <label class="toggle"><input type="checkbox" data-k="enabled" ${s.enabled ? "checked" : ""}> Active</label>
+      </div>
+      <p class="where">${info
+          ? `${esc(info.category || "listings")} in <b>${esc(info.location)}</b> · <a href="${esc(s.url)}" target="_blank" rel="noopener">Open on Halo Oglasi</a>`
+          : s.url ? `This doesn’t look like a Halo Oglasi search link.` : `Paste a search link from Halo Oglasi below.`}</p>
+      <div class="ranges">
+        <div><label>Price</label>
+          <div class="range"><input type="number" data-p="price_from" min="0" step="1000" value="${esc(info?.price_from)}" placeholder="from" aria-label="Price from"><span>–</span>
+          <input type="number" data-p="price_to" min="0" step="1000" value="${esc(info?.price_to)}" placeholder="to" aria-label="Price to"><span>€</span></div></div>
+        <div><label>Size</label>
+          <div class="range"><input type="number" data-p="area_from" min="0" value="${esc(info?.area_from)}" placeholder="from" aria-label="Size from"><span>–</span>
+          <input type="number" data-p="area_to" min="0" value="${esc(info?.area_to)}" placeholder="to" aria-label="Size to"><span>m²</span></div></div>
+      </div>
+      <p class="others">${info && info.others.length
+          ? `Also filtered by <b>${esc(info.others.join(", "))}</b>, set on Halo Oglasi.`
+          : `No other filters in this link.`}</p>
+      <div class="link-field">
+        <label for="link${i}">Search link</label>
+        <textarea id="link${i}" data-k="url" placeholder="https://www.halooglasi.com/nekretnine/prodaja-stanova/beograd?...">${esc(s.url)}</textarea>
+      </div>
+      <div class="search-foot"><span></span><button class="quiet" data-remove>Remove search</button></div>`;
+    el.querySelectorAll("[data-k]").forEach(inp => {
+      const ev = inp.type === "checkbox" ? "change" : "input";
+      inp.addEventListener(ev, () => {
+        s[inp.dataset.k] = inp.type === "checkbox" ? inp.checked : inp.value.trim();
+        markDirty();
+        if (inp.dataset.k === "enabled") el.classList.toggle("off", !inp.checked);
+      });
+      if (inp.dataset.k === "url") inp.addEventListener("change", renderSearches);
+    });
+    const map = { price_from: ["cena_d_from","cena_d_unit","4"], price_to: ["cena_d_to","cena_d_unit","4"],
+                  area_from: ["kvadratura_d_from","kvadratura_d_unit","1"], area_to: ["kvadratura_d_to","kvadratura_d_unit","1"] };
+    el.querySelectorAll("[data-p]").forEach(inp => {
+      inp.addEventListener("input", () => {
+        const [key, unitKey, unitVal] = map[inp.dataset.p];
+        s.url = setParam(s.url, key, inp.value.trim(), unitKey, unitVal);
+        el.querySelector("textarea").value = s.url;
+        markDirty();
+      });
+    });
+    el.querySelector("[data-remove]").addEventListener("click", () => {
+      if (!confirm(`Remove “${s.name || "this search"}”?`)) return;
+      config.searches.splice(i, 1); renderSearches(); markDirty();
+    });
+    box.appendChild(el);
+  });
+}
+
+function renderRules() {
+  $("mustAny").value = config.filters.must_contain_any.join(", ");
+  $("mustNot").value = config.filters.must_not_contain.join(", ");
+  $("maxPpm").value = config.filters.max_price_per_m2 ?? "";
+  $("interval").value = config.check_every_minutes;
+  $("pages").value = config.pages_to_check;
+}
+
+function ago(iso, now) {
+  const s = Math.round((new Date(now) - new Date(iso)) / 1000);
+  if (s < 60) return "just now";
+  const m = Math.round(s / 60);
+  if (m < 60) return `${m} min ago`;
+  return `${Math.floor(m / 60)} h ${m % 60} min ago`;
+}
+function until(iso, now) {
+  const m = Math.max(0, Math.round((new Date(iso) - new Date(now)) / 60000));
+  return m < 1 ? "in under a minute" : `in ${m} min`;
+}
+
+function renderStatus(st) {
+  const p = $("status"), sub = $("substatus");
+  p.classList.toggle("busy", !!st.checking);
+  p.classList.toggle("error", !!st.last_error);
+  sub.classList.toggle("error", !!st.last_error);
+  let text, detail = "";
+  if (st.checking) text = "Checking Halo Oglasi…";
+  else if (!st.last_check) text = "Waiting for the first check.";
+  else if (st.last_error) text = `Last check ${ago(st.last_check, st.now)} had a problem.`;
+  else {
+    const n = st.last_new || 0;
+    text = `Checked ${ago(st.last_check, st.now)}: ${n === 0 ? "nothing new" : n === 1 ? "1 new listing" : n + " new listings"}.`;
+  }
+  if (st.last_error) detail = st.last_error;
+  else if (st.last_check) detail = `${st.last_found ?? 0} listings across your active searches.`;
+  if (st.next_check && !st.checking) detail += ` Next check ${until(st.next_check, st.now)}.`;
+  if (config && !config.telegram_ready) detail += " Telegram isn’t set up in config.json yet.";
+  $("statusText").textContent = text;
+  sub.textContent = detail;
+  $("checkNow").disabled = !!st.checking;
+
+  const list = $("recent");
+  if (!st.recent || !st.recent.length) {
+    list.innerHTML = `<p class="empty">Nothing yet. New listings will show up here as they’re found.</p>`;
+    return;
+  }
+  list.innerHTML = st.recent.map(a => {
+    const bits = [];
+    if (a.price) bits.push(`${fmt(a.price)} €` + (a.area ? ` (${fmt(a.price / a.area)} €/m²)` : ""));
+    if (a.area) bits.push(`${a.area} m²`);
+    if (a.rooms) bits.push(`${a.rooms} sobe`);
+    if (a.floor) bits.push(`floor ${a.floor}`);
+    if (a.location) bits.push(a.location);
+    return `<li>
+      <a class="title" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>
+      <span class="tag ${a.sent ? "sent" : "filtered"}">${a.sent ? "Sent" : "Held back"}</span>
+      <span class="meta">${esc(bits.join(", "))}${a.search_name ? ` · ${esc(a.search_name)}` : ""} · found ${ago(a.seen_at, st.now)}</span>
+    </li>`;
+  }).join("");
+}
+
+/* ---------- state ---------- */
+function markDirty() {
+  dirty = true;
+  $("saveMsg").textContent = "You have unsaved changes.";
+  $("saveMsg").classList.remove("error");
+  $("savebar").classList.add("show");
+}
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3200);
+}
+const words = (v) => v.split(",").map(w => w.trim()).filter(Boolean);
+
+async function loadConfig() {
+  config = await (await fetch("/api/config")).json();
+  renderSearches(); renderRules();
+  dirty = false; $("savebar").classList.remove("show");
+}
+
+async function save() {
+  config.filters.must_contain_any = words($("mustAny").value);
+  config.filters.must_not_contain = words($("mustNot").value);
+  config.filters.max_price_per_m2 = $("maxPpm").value === "" ? null : Number($("maxPpm").value);
+  config.check_every_minutes = Number($("interval").value);
+  config.pages_to_check = Number($("pages").value);
+  $("save").disabled = true;
+  try {
+    const r = await fetch("/api/config", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(config) });
+    const data = await r.json();
+    if (!data.ok) {
+      $("saveMsg").textContent = data.errors.join(" ");
+      $("saveMsg").classList.add("error");
+      return;
+    }
+    await loadConfig();
+    toast("Saved. Changes apply from the next check.");
+  } catch {
+    $("saveMsg").textContent = "Couldn’t reach the watcher. Is app.py still running?";
+    $("saveMsg").classList.add("error");
+  } finally { $("save").disabled = false; }
+}
+
+async function pollStatus() {
+  try { renderStatus(await (await fetch("/api/status")).json()); }
+  catch {
+    $("statusText").textContent = "The watcher isn’t running.";
+    $("substatus").textContent = "Start it again with: python app.py";
+    $("status").classList.add("error");
+  }
+}
+
+/* ---------- wiring ---------- */
+["mustAny","mustNot","maxPpm","interval","pages"].forEach(id => $(id).addEventListener("input", markDirty));
+$("save").addEventListener("click", save);
+$("discard").addEventListener("click", loadConfig);
+$("addSearch").addEventListener("click", () => {
+  config.searches.push({ name: "", url: "", enabled: true });
+  renderSearches(); markDirty();
+  const inputs = $("searches").querySelectorAll(".search-head input[type=text]");
+  inputs[inputs.length - 1].focus();
+});
+$("checkNow").addEventListener("click", async () => {
+  const d = await (await fetch("/api/check-now", { method: "POST" })).json();
+  toast(d.message); setTimeout(pollStatus, 600);
+});
+$("testTg").addEventListener("click", async () => {
+  const d = await (await fetch("/api/test-telegram", { method: "POST" })).json();
+  toast(d.ok ? "Test message sent. Check Telegram." : "Telegram didn’t accept the message. Check the token and chat ID in config.json.");
+});
+window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+loadConfig().then(pollStatus);
+setInterval(pollStatus, 5000);
+</script>
+</body>
+</html>

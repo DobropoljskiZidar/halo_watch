@@ -1,0 +1,18 @@
+{
+  "telegram_token": "PASTE_YOUR_BOT_TOKEN_HERE",
+  "telegram_chat_id": "PASTE_YOUR_CHAT_ID_HERE",
+  "check_every_minutes": 20,
+  "pages_to_check": 2,
+  "filters": {
+    "must_contain_any": [],
+    "must_not_contain": [],
+    "max_price_per_m2": null
+  },
+  "searches": [
+    {
+      "name": "Beograd 55–75 m²",
+      "url": "https://www.halooglasi.com/nekretnine/prodaja-stanova/beograd?cena_d_from=145000&cena_d_to=210000&cena_d_unit=4&kvadratura_d_from=55&kvadratura_d_to=75&kvadratura_d_unit=1&broj_soba_order_i_from=5&sprat_order_i_from=9&sprat_order_i_to=19",
+      "enabled": true
+    }
+  ]
+}

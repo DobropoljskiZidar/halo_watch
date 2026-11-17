@@ -1,0 +1,13 @@
+# secrets and local state
+config.json
+seen.json
+*.json.tmp
+last_page.html
+
+# python
+venv/
+__pycache__/
+*.pyc
+
+# editors
+.vscode/
